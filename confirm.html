@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm Payment — TRICKS ZONE</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Main Site CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ✅ responsive fix for detail grid */
+    @media (max-width: 650px) {
+      .tz-details-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* ✅ sticky bottom bar for easy WhatsApp send */
+    .tz-sticky-wa {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9999;
+      padding: 12px;
+      background: rgba(255, 255, 255, .80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(0, 0, 0, .05);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, .05);
+    }
+
+    .tz-sticky-wa .wrap {
+      width: min(760px, 92vw);
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .tz-sticky-wa .wrap .btn {
+      flex: 1;
+    }
+
+    /* So page content doesn't hide behind sticky bar */
+    body {
+      padding-bottom: 90px;
+    }
+
+    /* Copy button style matches outline button */
+    .tz-copy-btn {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Same Background -->
+  <div class="tz-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <section class="tz-section">
+    <div class="container tz-center">
+
+      <div class="glass"
+        style="width:min(600px,92vw); padding:32px; border-radius:28px; box-shadow: 0 20px 50px rgba(0,0,0,0.08);">
+
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom: 20px;">
+          <div>
+            <h2 class="tz-h2" style="margin:0; font-size: 1.8rem;">Ready to Join!</h2>
+            <p class="tz-lead" style="margin:5px 0 0; opacity: 0.8; font-size: 0.95rem;">
+              Send these details on WhatsApp to finalize.
+            </p>
+          </div>
+
+          <a href="index.html" class="btn tz-btn-outline tz-ripple" style="white-space:nowrap; padding: 10px 18px;">
+            <i class="fa-solid fa-house me-2"></i> Home
+          </a>
+        </div>
+
+        <!-- Details -->
+        <div class="glass"
+          style="padding:24px; border-radius:24px; background: rgba(255,255,255,0.40); border: 1px solid rgba(0,0,0,0.06);">
+          <div class="tz-details-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+            <div>
+              <label
+                style="font-weight:700; display:block; margin-bottom:8px; color: var(--accent); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Plan</label>
+              <input id="dPlan" type="text" readonly
+                style="width:100%; padding:16px; border-radius:18px; background:rgba(255,255,255,.60); border:1px solid rgba(0,0,0,.08); color:black; font-weight: 600; font-size: 1.05rem;">
+            </div>
+
+            <div>
+              <label
+                style="font-weight:700; display:block; margin-bottom:8px; color: var(--accent); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Name</label>
+              <input id="dName" type="text" readonly
+                style="width:100%; padding:16px; border-radius:18px; background:rgba(255,255,255,.60); border:1px solid rgba(0,0,0,.08); color:black; font-weight: 600; font-size: 1.05rem;">
+            </div>
+
+            <div>
+              <label
+                style="font-weight:700; display:block; margin-bottom:8px; color: var(--accent); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Phone</label>
+              <input id="dPhone" type="text" readonly
+                style="width:100%; padding:16px; border-radius:18px; background:rgba(255,255,255,.60); border:1px solid rgba(0,0,0,.08); color:black; font-weight: 600; font-size: 1.05rem;">
+            </div>
+
+            <div>
+              <label
+                style="font-weight:700; display:block; margin-bottom:8px; color: var(--accent); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Age</label>
+              <input id="dAge" type="text" readonly
+                style="width:100%; padding:16px; border-radius:18px; background:rgba(255,255,255,.60); border:1px solid rgba(0,0,0,.08); color:black; font-weight: 600; font-size: 1.05rem;">
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+              <label
+                style="font-weight:700; display:block; margin-bottom:8px; color: var(--accent); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Location</label>
+              <input id="dLocation" type="text" readonly
+                style="width:100%; padding:16px; border-radius:18px; background:rgba(255,255,255,.60); border:1px solid rgba(0,0,0,.08); color:black; font-weight: 600; font-size: 1.05rem;">
+            </div>
+          </div>
+        </div>
+
+
+
+        <!-- WhatsApp Button (main) -->
+        <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+          <button class="btn tz-btn tz-ripple" id="sendWaBtn" type="button" style="flex:1; min-width:220px;">
+            <i class="fa-brands fa-whatsapp me-2"></i> Send on WhatsApp
+          </button>
+
+          <button class="btn tz-btn-outline tz-ripple tz-copy-btn" id="copyMsgBtn" type="button">
+            <i class="fa-solid fa-copy me-2"></i> Copy Message
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ✅ Sticky bottom bar (easy send) -->
+  <div class="tz-sticky-wa">
+    <div class="wrap">
+      <button class="btn tz-btn tz-ripple" id="sendWaBtnSticky" type="button">
+        <i class="fa-brands fa-whatsapp me-2"></i> Send on WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      let name = "Student";
+      let plan = "Enrollment";
+      let phone = "";
+      let age = "";
+      let loc = "";
+
+      // 1. Try reading from the unified JSON object (Source of Truth)
+      try {
+        const savedData = localStorage.getItem("tz_student_data");
+        if (savedData) {
+          const data = JSON.parse(savedData);
+          name = data.name || name;
+          plan = data.plan || plan;
+          phone = data.phone || phone;
+          age = data.age || age;
+          loc = data.location || loc;
+        }
+      } catch (e) { console.warn("LocalStorage parse failed", e); }
+
+      // 2. Fallback to URL Params if localStorage is empty
+      const params = new URLSearchParams(window.location.search);
+      name = params.get("name") || name;
+      plan = params.get("plan") || plan;
+      phone = params.get("phone") || phone;
+      age = params.get("age") || age;
+      loc = params.get("location") || loc;
+
+      const price = params.get("price") || "₹2,000";
+      const method = params.get("method");
+
+      // Populate UI
+      const dName = document.getElementById("dName");
+      const dPlan = document.getElementById("dPlan");
+      const dPhone = document.getElementById("dPhone");
+      const dAge = document.getElementById("dAge");
+      const dLocation = document.getElementById("dLocation");
+      if (dName) dName.value = name;
+      if (dPlan) dPlan.value = plan;
+      if (dPhone) dPhone.value = phone;
+      if (dAge) dAge.value = age;
+      if (dLocation) dLocation.value = loc;
+
+      // Hide UTR section if not provided
+      const utrField = document.getElementById("dUtr");
+      if (utrField && !params.get("utr")) {
+        utrField.parentElement.style.display = "none";
+      } else if (utrField) {
+        utrField.value = params.get("utr");
+      }
+
+      // WhatsApp logic
+      const buildMsg = () => {
+        return `Hello Coin Trickz! 🚀
+Name: ${name}
+Phone: ${phone}
+Age: ${age}
+Location: ${loc}
+Plan: ${plan}`;
+      };
+
+      const sendBtn = document.getElementById("sendWaBtn");
+      const sendBtnSticky = document.getElementById("sendWaBtnSticky");
+
+      const sendToWhatsApp = () => {
+        const msg = buildMsg();
+        const ownerWhatsApp = "917744973790";
+        const url = `https://wa.me/${ownerWhatsApp}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank");
+      };
+
+      if (sendBtn) sendBtn.addEventListener("click", sendToWhatsApp);
+      if (sendBtnSticky) sendBtnSticky.addEventListener("click", sendToWhatsApp);
+
+      const copyBtn = document.getElementById("copyMsgBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(buildMsg());
+          copyBtn.innerHTML = '<i class="fa-solid fa-check me-2"></i> Copied!';
+          setTimeout(() => {
+            copyBtn.innerHTML = '<i class="fa-solid fa-copy me-2"></i> Copy Message';
+          }, 2000);
+        });
+      }
+    })();
+  </script>
+
+</body>
+
+</html>
